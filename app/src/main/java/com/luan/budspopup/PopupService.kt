@@ -249,6 +249,25 @@ class PopupService : Service() {
         includeFontPadding = false
     }
 
+    private fun dismissCard(immediate: Boolean = false) {
+        handler.removeCallbacks(dismissRunnable)
+        val oldCard = card ?: return
+        card = null
+        phoneBatteryView = null
+        caseBatteryView = null
+        val remove = { runCatching { windowManager?.removeView(oldCard) } }
+        if (immediate) {
+            remove()
+        } else {
+            oldCard.animate()
+                .alpha(0f)
+                .translationY(-dp(22).toFloat())
+                .setDuration(160)
+                .withEndAction(remove)
+                .start()
+        }
+    }
+
     private fun valueLayout(width: Int, height: Int, centerX: Float, centerY: Float) =
         FrameLayout.LayoutParams(dp(58), dp(30)).apply {
             leftMargin = (width * centerX - dp(29)).toInt()
