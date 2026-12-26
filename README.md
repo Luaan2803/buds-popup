@@ -1,10 +1,13 @@
 # Buds Popup
 
-Card estilo AirPods para Galaxy Buds em celulares Xiaomi/Poco (HyperOS).
+Pop-up animado para Galaxy Buds em celulares Xiaomi/Poco (HyperOS), com tela de
+configuração escura, ícone próprio e uma cápsula compacta que se expande a partir
+de um ponto quando os fones conectam.
 
 Quando os fones reconectam (ao abrir o case), um serviço em primeiro plano mostra
-um card que sobe da parte de baixo da tela, com o nome do fone e a bateria que o
-Android informar. Deslize para baixo ou toque para fechar.
+um card que aparece na parte de baixo da tela, com o nome do dispositivo e o
+nível de bateria que o Android informar. Deslize para baixo ou toque para fechar.
+O botão de prévia anima o card sem usar porcentagens de exemplo.
 
 ## Compilar sem Android Studio
 
@@ -16,5 +19,6 @@ Android informar. Deslize para baixo ou toque para fechar.
 ## Limitações conhecidas
 
 - O card aparece quando os fones conectam, não no instante exato em que a tampa abre.
-- A bateria vem de uma API escondida do Android; pode vir como um número só ou nenhum.
-  Bateria separada de cada fone e do case exige ler o protocolo serial da Samsung (próximo passo).
+- A bateria vem de uma API do Android que pode informar um nível geral ou nada.
+- Bateria separada do lado esquerdo, direito e estojo exige ler o protocolo da Samsung;
+  até lá o app não inventa percentuais para essas partes.
