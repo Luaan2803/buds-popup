@@ -255,7 +255,10 @@ class PopupService : Service() {
         card = null
         phoneBatteryView = null
         caseBatteryView = null
-        val remove = { runCatching { windowManager?.removeView(oldCard) } }
+        val remove: () -> Unit = {
+            runCatching { windowManager?.removeView(oldCard) }
+            Unit
+        }
         if (immediate) {
             remove()
         } else {
